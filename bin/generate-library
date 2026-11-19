@@ -1,3 +1,4 @@
 #!/bin/bash
 
-cat "parts/"* >| "library/common"
+
+rcat "parts/"* >| "library/common"

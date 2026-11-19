@@ -1091,6 +1091,20 @@ function __guard_program_exists() {
 	fi
 }
 
+function __test_program_exists() {
+	local program_name="${1:?${FUNCNAME[0]}: expected argument program name}"
+
+	command -v "$program_name" > "/dev/null"
+}
+
+function __test_apt_package_exists() {
+	local apt_package_name="${1:?${FUNCNAME[0]}: expected argument apt_package name}"
+
+	local status_line
+	status_line="$(dpkg-query -W --showformat='${Status}\n' -- "$apt_package_name" 2>"/dev/null")" || status_line=""
+	[[ "$status_line" == "install ok installed" ]]
+}
+
 function __force_working_directory() {
 	current_script_name="${1:?${FUNCNAME[0]}: expected argument current script name}"
 	base_directory_name="${2:?${FUNCNAME[0]}: expected argument base directory name}"
