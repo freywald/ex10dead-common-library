@@ -199,6 +199,7 @@ function __enable_error_handler() {
 }
 
 function __disable_error_handler() {
+	set +o errexit
 	trap - "ERR"
 }
 
@@ -215,8 +216,7 @@ function __disable_error_handler() {
 #echo "false" && true && false ||__may_fail
 #echo "Exit status: $__LAST_STATUS"
 
-#@fixme
-function __expression_FF() {
+function __expression_continue_on_fail() {
 	local status=$?
 	__disable_error_handler
 	return $status
