@@ -3,10 +3,12 @@
 function ex10dead_common_library_setup() {
 	echo "INFO: setting up ex10dead_common_library"
 
-
 	local real
 	real="$(realpath -- "$__ex10dead_common_library_package_path/library/common")" || return 1
-	sourced_files["$real"]=1
+	#sourced_files["$real"]=1
+	echo "handler_bridge_file=$handler_bridge_file"
+	echo
+	printf 'sourced_files[%q]=1\n' "$real" >> "$handler_bridge_file"
 
 	cd "$__ex10dead_common_library_package_path/"
 
